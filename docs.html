@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimRacingKit Documentation | DRDreamStudio</title>
+<meta name="description" content="Online documentation for SimRacingKit: installation, Car Builder, vehicle systems, weather, racing, AI and scripting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23f0f2f5' stroke-width='9'/%3E%3Cpath d='M44 12.5 A38 38 0 0 1 56 12.5' stroke='%23e63946' stroke-width='9' fill='none'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23e63946'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="wheel" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#f0f2f5" stroke-width="8.5"/>
+      <path d="M42.2 10.8 A40 40 0 0 1 57.8 10.8" fill="none" stroke="#e63946" stroke-width="8.5"/>
+      <rect x="10" y="46.3" width="80" height="7.4" fill="#f0f2f5"/>
+      <rect x="46.3" y="50" width="7.4" height="40" fill="#f0f2f5"/>
+      <circle cx="50" cy="50" r="10.5" fill="#f0f2f5"/>
+      <circle cx="50" cy="50" r="5.8" fill="#e63946"/>
+      <circle cx="50" cy="50" r="2.6" fill="#0e1117"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg><use href="#wheel"/></svg>DRDreamStudio</a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#gallery">Screenshots</a>
+      <a href="docs.html" class="active">Documentation</a>
+      <a href="https://discord.gg/hZpCrPHmDp" rel="noopener noreferrer" target="_blank">Discord</a>
+      <a href="https://www.youtube.com/@DennisSchilling1980" rel="noopener noreferrer" target="_blank">YouTube</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="shop-link" href="https://assetstore.unity.com/publishers/" rel="noopener noreferrer" target="_blank">Asset Store</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero small"><div class="wrap"><div><h1>Documentation</h1><p class="lead">SimRacingKit 1.0 · the same manual ships as PDF in <code>Assets/SimRacingKit/Documentation</code>.</p></div></div></div>
+
+<div class="docs wrap">
+  <nav class="doc-toc" aria-label="Contents"><ul>
+<li class="l2"><a href="#introduction">Introduction</a></li>
+<li class="l3"><a href="#feature-overview">Feature overview</a></li>
+<li class="l3"><a href="#requirements">Requirements</a></li>
+<li class="l2"><a href="#installation-project-setup">Installation &amp; project setup</a></li>
+<li class="l3"><a href="#steps">Steps</a></li>
+<li class="l3"><a href="#what-project-setup-changes">What Project Setup changes</a></li>
+<li class="l3"><a href="#tracks-with-their-own-layers">Tracks with their own layers</a></li>
+<li class="l3"><a href="#graphics-cards-with-8-gb-vram-or-less">Graphics cards with 8 GB VRAM or less</a></li>
+<li class="l2"><a href="#quick-start">Quick start</a></li>
+<li class="l3"><a href="#default-controls">Default controls</a></li>
+<li class="l3"><a href="#your-own-car-in-five-minutes">Your own car in five minutes</a></li>
+<li class="l2"><a href="#car-builder">Car Builder</a></li>
+<li class="l3"><a href="#the-nine-steps">The nine steps</a></li>
+<li class="l3"><a href="#model-orientation-and-wheel-detection">Model orientation and wheel detection</a></li>
+<li class="l3"><a href="#wheels-rims-and-brakes">Wheels, rims and brakes</a></li>
+<li class="l3"><a href="#model-checklist">Model checklist</a></li>
+<li class="l3"><a href="#fine-tuning-after-the-builder">Fine-tuning after the builder</a></li>
+<li class="l2"><a href="#vehicle-systems">Vehicle systems</a></li>
+<li class="l3"><a href="#systems-and-modules">Systems and modules</a></li>
+<li class="l3"><a href="#setup-wizards">Setup wizards</a></li>
+<li class="l3"><a href="#tires-by-class">Tires by class</a></li>
+<li class="l3"><a href="#wheel-creator">Wheel Creator</a></li>
+<li class="l3"><a href="#physics-rate">Physics rate</a></li>
+<li class="l2"><a href="#cameras-mirrors">Cameras &amp; mirrors</a></li>
+<li class="l3"><a href="#camera-views">Camera views</a></li>
+<li class="l3"><a href="#mirrors-on-the-car">Mirrors on the car</a></li>
+<li class="l3"><a href="#screen-rear-view-mirror">Screen rear-view mirror</a></li>
+<li class="l3"><a href="#tv-cameras-and-replay">TV cameras and replay</a></li>
+<li class="l3"><a href="#mirror-performance">Mirror performance</a></li>
+<li class="l2"><a href="#cockpit-dashboards">Cockpit &amp; dashboards</a></li>
+<li class="l3"><a href="#interior-dashboard-3d-cockpit">Interior Dashboard (3D cockpit)</a></li>
+<li class="l3"><a href="#set-up-from-object-names">Set up from object names</a></li>
+<li class="l3"><a href="#create-bars-on-a-display">Create bars on a display</a></li>
+<li class="l3"><a href="#data-sources">Data sources</a></li>
+<li class="l3"><a href="#dashboard-builder-screen-ui">Dashboard Builder (screen UI)</a></li>
+<li class="l3"><a href="#legacy-gauges">Legacy gauges</a></li>
+<li class="l2"><a href="#lights">Lights</a></li>
+<li class="l3"><a href="#quick-setup">Quick setup</a></li>
+<li class="l3"><a href="#light-groups">Light groups</a></li>
+<li class="l3"><a href="#automatic-headlights">Automatic headlights</a></li>
+<li class="l3"><a href="#performance">Performance</a></li>
+<li class="l2"><a href="#weather-wet-track">Weather &amp; wet track</a></li>
+<li class="l3"><a href="#weather-components">Weather components</a></li>
+<li class="l3"><a href="#grip-in-the-wet">Grip in the wet</a></li>
+<li class="l3"><a href="#drying-racing-line-trackwatermap">Drying racing line (TrackWaterMap)</a></li>
+<li class="l3"><a href="#windscreen-rain-and-wipers">Windscreen rain and wipers</a></li>
+<li class="l3"><a href="#modelling-a-wiper">Modelling a wiper</a></li>
+<li class="l2"><a href="#racing">Racing</a></li>
+<li class="l3"><a href="#workflow">Workflow</a></li>
+<li class="l3"><a href="#track-builder">Track Builder</a></li>
+<li class="l3"><a href="#racing-line-and-driving-aids">Racing line and driving aids</a></li>
+<li class="l3"><a href="#race-session">Race Session</a></li>
+<li class="l3"><a href="#pit-lane">Pit lane</a></li>
+<li class="l3"><a href="#databases">Databases</a></li>
+<li class="l2"><a href="#odometer-engine-oil">Odometer &amp; engine oil</a></li>
+<li class="l3"><a href="#vehicle-odometer">Vehicle Odometer</a></li>
+<li class="l3"><a href="#engine-oil-wear-module">Engine oil (Wear Module)</a></li>
+<li class="l3"><a href="#showing-it">Showing it</a></li>
+<li class="l2"><a href="#scene-manager">Scene manager</a></li>
+<li class="l3"><a href="#vehicles">Vehicles</a></li>
+<li class="l3"><a href="#what-follows-the-active-car">What follows the active car</a></li>
+<li class="l3"><a href="#keys">Keys</a></li>
+<li class="l3"><a href="#global-control-settings">Global control settings</a></li>
+<li class="l2"><a href="#audio">Audio</a></li>
+<li class="l3"><a href="#engine-sound">Engine sound</a></li>
+<li class="l3"><a href="#gearbox-wind-and-tires">Gearbox, wind and tires</a></li>
+<li class="l3"><a href="#many-cars-on-track">Many cars on track</a></li>
+<li class="l2"><a href="#steering-wheels-force-feedback">Steering wheels &amp; force feedback</a></li>
+<li class="l3"><a href="#setup">Setup</a></li>
+<li class="l3"><a href="#force-feedback-settings">Force feedback settings</a></li>
+<li class="l3"><a href="#gamepad-and-keyboard">Gamepad and keyboard</a></li>
+<li class="l2"><a href="#telemetry-hud">Telemetry &amp; HUD</a></li>
+<li class="l3"><a href="#in-game-displays">In-game displays</a></li>
+<li class="l3"><a href="#setup-menu-f2">Setup menu (F2)</a></li>
+<li class="l3"><a href="#developer-telemetry">Developer telemetry</a></li>
+<li class="l3"><a href="#hud-size">HUD size</a></li>
+<li class="l2"><a href="#scripting">Scripting</a></li>
+<li class="l3"><a href="#reading-a-car">Reading a car</a></li>
+<li class="l3"><a href="#switching-and-spawning-cars">Switching and spawning cars</a></li>
+<li class="l3"><a href="#driving-a-car-from-code">Driving a car from code</a></li>
+<li class="l2"><a href="#integrations-real-race-track-generator">Integrations: Real Race Track Generator</a></li>
+<li class="l3"><a href="#install-the-drying-racing-line">Install the drying racing line</a></li>
+<li class="l3"><a href="#after-a-generator-update">After a generator update</a></li>
+<li class="l3"><a href="#remove">Remove</a></li>
+<li class="l3"><a href="#shipping-your-own-game-or-package">Shipping your own game or package</a></li>
+<li class="l2"><a href="#performance-tips">Performance tips</a></li>
+<li class="l3"><a href="#recommended-settings-for-8-gb-graphics-cards">Recommended settings for 8 GB graphics cards</a></li>
+<li class="l3"><a href="#demo-track">Demo track</a></li>
+<li class="l3"><a href="#physics">Physics</a></li>
+<li class="l3"><a href="#power-and-stability">Power and stability</a></li>
+<li class="l2"><a href="#troubleshooting-faq">Troubleshooting &amp; FAQ</a></li>
+<li class="l3"><a href="#common-problems">Common problems</a></li>
+<li class="l3"><a href="#faq">FAQ</a></li>
+<li class="l2"><a href="#credits-ai-disclosure-support">Credits, AI disclosure &amp; support</a></li>
+<li class="l3"><a href="#third-party-content">Third-party content</a></li>
+<li class="l3"><a href="#ai-generated-content">AI-generated content</a></li>
+<li class="l3"><a href="#support-and-community">Support and community</a></li>
+  </ul></nav>
+  <article class="doc-body">
+<h2 id="introduction">Introduction</h2>
+<p>SimRacingKit is a modular vehicle physics and sim racing toolkit for Unity 6 (URP): realistic cars, AI drivers, weather with a drying racing line, and race sessions, all set up from editor wizards.</p>
+<p>Every system is a set of small modules with ScriptableObject presets, so a car can be tuned in the Inspector or built in a few clicks with the Car Builder. The full C# source is included.</p>
+<h3 id="feature-overview">Feature overview</h3>
+<div class="tbl"><table><thead><tr><th>Area</th><th>What you get</th></tr></thead><tbody><tr><td>Vehicle physics</td><td>Engine, clutch, gearbox, differentials, turbo/supercharger, hybrid/electric, tires, suspension, aero, ABS/TCS/ESC</td></tr><tr><td>Setup tools</td><td>Car Builder (9 steps), Drivetrain Wizard, Chassis Wizard, Setup Validation, Wheel Creator</td></tr><tr><td>Cockpit</td><td>Interior Dashboard (needles, bars, numbers, warning lights, backlight), Dashboard Builder (screen UI), steering wheel, 3D mirrors</td></tr><tr><td>Cameras</td><td>Chase, cockpit, hood, bumper, roof and orbit cameras, screen rear-view mirror, TV director</td></tr><tr><td>Weather</td><td>Weather manager, day/night, clouds, rain, windscreen rain with wipers, wet track with a drying racing line</td></tr><tr><td>Racing</td><td>Track Builder, racing line, speed profiles, race AI, race sessions and HUD</td></tr><tr><td>Extras</td><td>Lights incl. daytime running lights, odometer and engine-oil wear, telemetry, damage</td></tr></tbody></table></div>
+<h3 id="requirements">Requirements</h3>
+<div class="tbl"><table><thead><tr><th>Item</th><th>Version</th></tr></thead><tbody><tr><td>Unity</td><td>6000.5 (Unity 6.5) or newer, tested with Unity 6.7 LTS</td></tr><tr><td>Render pipeline</td><td>Universal Render Pipeline (URP)</td></tr><tr><td>Input</td><td>Input System and Splines packages (the kit ships its own input actions)</td></tr><tr><td>UI text</td><td>TextMesh Pro (import the TMP Essential Resources once)</td></tr><tr><td>Physics rate</td><td>200 Hz recommended (Fixed Timestep 0.005)</td></tr></tbody></table></div>
+<h2 id="installation-project-setup">Installation &amp; project setup</h2>
+<p>Import the package into a URP project, then run <strong>SimRacingKit › Tools › Project Setup</strong> once: it applies the packages, tags, layers and physics settings the kit needs.</p>
+<h3 id="steps">Steps</h3>
+<ol><li><p>Create or open a Unity 6 project with the <strong>Universal Render Pipeline</strong>.</p></li><li><p>Install the Splines package first (Window › Package Manager › Unity Registry › Splines), then import the SimRacingKit package. Everything lands in <code>Assets/SimRacingKit</code>.</p></li><li><p>Open <strong>SimRacingKit › Tools › Project Setup</strong>. Each row shows whether the project already matches; press <strong>Apply all</strong> (or fix single rows).</p></li><li><p>Import the <strong>TextMesh Pro Essential Resources</strong> when Unity asks (or via <em>Window › TextMeshPro › Import TMP Essential Resources</em>).</p></li><li><p>Open the demo scene and press Play (see Quick start).</p></li></ol>
+<p>Project settings live outside <code>Assets</code>, so they are not part of the .unitypackage. That is why the Project Setup window exists.</p>
+<h3 id="what-project-setup-changes">What Project Setup changes</h3>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Packages</td><td>URP, Input System, Splines, uGUI, Burst, Collections</td></tr><tr><td>Tags</td><td>Street, Grass, PlayerCar, AICar, Checkpoint, Underside</td></tr><tr><td>Layers</td><td>6 Vehicle, 7 Road, 8 Grass, 11 Dirt, 12 Curbs, 13 Wall, 14 Sand, 15 TRACK</td></tr><tr><td>Fixed timestep</td><td>0.005 s (200 Hz physics)</td></tr><tr><td>Physics solver</td><td>16 position / 8 velocity iterations</td></tr><tr><td>Active input handling</td><td>Input System</td></tr><tr><td>URP</td><td>Opaque Texture on, full resolution without downsampling (needed for rain refraction)</td></tr><tr><td>URP shadows</td><td>At most 2048 main / 1024 additional, 2 cascades, low soft shadows, 1024 cookies</td></tr><tr><td>VSync</td><td>Every V Blank on all quality levels</td></tr></tbody></table></div>
+<p><img src="assets/docs/01.jpg" alt="SRK Project Setup window: every row (packages, TMP resources, tags, layers, 200 Hz physics, solver, linear color space, URP opaque texture, URP shadows, VSync, Direct3D11, Input System) shows a green check and OK, with Refresh and Apply all at the bottom" loading="lazy"></p>
+<p><em>Project Setup with every row green: the project is ready.</em></p>
+<p>Layer indices matter: prefabs store the index, not the name. Keep 6–8 and 11–15 as listed.</p>
+<h3 id="tracks-with-their-own-layers">Tracks with their own layers</h3>
+<p>Wheels only drive on layers in their <strong>Ground layer</strong> mask. If a track uses an extra layer (for example <em>Pit</em> for the pit lane), add it to every wheel at once with <strong>SimRacingKit › Tools › Wheel Ground Layers</strong>.</p>
+<h3 id="graphics-cards-with-8-gb-vram-or-less">Graphics cards with 8 GB VRAM or less</h3>
+<p>The demo scene is dense (instanced grandstands, trees, rain, several mirror cameras). Use the included <code>PC_RPAsset</code> settings: 2048 main-light shadows with 2 cascades, low soft shadows and VSync on. See <em>Performance tips</em> for more.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Open the demo scene, press Play and drive: the scene already contains a configured car, the demo track, weather, cameras and the scene manager.</p>
+<ol><li><p>Open <code>Assets/SimRacingKit/Scenes/Demo_Scene</code>.</p></li><li><p>Press <strong>Play</strong>.</p></li><li><p>Drive with the keyboard, a gamepad or a steering wheel (Logitech G29 tested).</p></li><li><p>Press <strong>Tab</strong> to switch to the next car in the scene, <strong>Backspace</strong> to reset the car onto the track.</p></li></ol>
+<p>The physics needs the 200 Hz fixed timestep from Project Setup. At 50 Hz cars bounce on their suspension.</p>
+<h3 id="default-controls">Default controls</h3>
+<div class="tbl"><table><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead><tbody><tr><td>Throttle / brake</td><td>W / S (or arrow keys)</td><td>Right / left trigger</td></tr><tr><td>Steer</td><td>A / D (or arrow keys)</td><td>Left stick</td></tr><tr><td>Handbrake</td><td>Space</td><td>A / Cross</td></tr><tr><td>Shift up / down</td><td>E / Q</td><td>Right / left shoulder</td></tr><tr><td>Clutch</td><td>M</td><td>–</td></tr><tr><td>Engine on/off</td><td>I</td><td>–</td></tr><tr><td>Gear selector P/R/N/D/M</td><td>1 – 5</td><td>–</td></tr><tr><td>Drive mode</td><td>6</td><td>–</td></tr><tr><td>Nitrous</td><td>Left Shift</td><td>X / Square</td></tr><tr><td>DRS</td><td>F</td><td>Y / Triangle</td></tr><tr><td>Headlights / high beam</td><td>L / K</td><td>–</td></tr><tr><td>Indicators left / right / hazard</td><td>, / . / J</td><td>–</td></tr><tr><td>Wipers</td><td>U</td><td>–</td></tr><tr><td>Horn</td><td>H</td><td>–</td></tr><tr><td>Change camera</td><td>C</td><td>Right stick press</td></tr><tr><td>Look back / rear view</td><td>V / R</td><td>Left stick press</td></tr><tr><td>TV camera</td><td>T</td><td>–</td></tr><tr><td>Engine HUD / weather HUD</td><td>F5 / F6</td><td>–</td></tr><tr><td>Brake bias front / rear</td><td>9 / 8</td><td>–</td></tr><tr><td>Traction control up / down</td><td>0 / 7</td><td>–</td></tr><tr><td>ABS up / down</td><td>= / –</td><td>–</td></tr><tr><td>Next / previous car</td><td>Tab / ^</td><td>–</td></tr><tr><td>Reset car</td><td>Backspace</td><td>–</td></tr><tr><td>Pause</td><td>Esc</td><td>Start</td></tr><tr><td>Setup menu</td><td>F2</td><td>–</td></tr><tr><td>Radar mode (auto / on / off)</td><td>F4</td><td>–</td></tr><tr><td>Telemetry overlay / graph / next graph</td><td>F7 / F8 / F9</td><td>–</td></tr></tbody></table></div>
+<p>All bindings live in <code>SimRacingKit_VehicleInputActions</code> (set as Project-wide Actions). Edit them there; steering wheels are bound through the same asset.</p>
+<h3 id="your-own-car-in-five-minutes">Your own car in five minutes</h3>
+<ol><li><p>Drag your car model into the scene.</p></li><li><p>Open <strong>SimRacingKit › Car Builder</strong>, select the model and follow the steps (see next chapter).</p></li><li><p>Press <strong>Make race car / Finish</strong>, then add the car to the <strong>SimRacingKit_SceneManager</strong> list so Tab can switch to it.</p></li></ol>
+<h2 id="car-builder">Car Builder</h2>
+<p>The Car Builder turns an imported car model into a drivable SimRacingKit vehicle in nine steps, all in one window: <strong>SimRacingKit › Car Builder</strong>.</p>
+<p>Drag the model into the scene, select it in the window’s <strong>Model / Vehicle</strong> field and work through the steps from top to bottom. Each step adds only what is missing, so you can run a step again after changing a value.</p>
+<h3 id="the-nine-steps">The nine steps</h3>
+<div class="tbl"><table><thead><tr><th>Step</th><th>What it sets up</th></tr></thead><tbody><tr><td>1 Model</td><td>Name, vehicle type and model orientation (+Z, +X, –Z, –X). Detects the four wheels automatically.</td></tr><tr><td>2 Body</td><td>Rigidbody mass, body collider and the Vehicle layer.</td></tr><tr><td>3 Wheels &amp; Axles</td><td>Wheel colliders, axles, tires, wheel visuals, brake discs and calipers; assigns the SurfaceMap (grip and effects per surface).</td></tr><tr><td>4 Engine &amp; Transmission</td><td>Engine, clutch and gearbox as child objects, engine position, nitrous, engine sound and effects.</td></tr><tr><td>5 Suspension &amp; Center of Gravity</td><td>Chassis datasheet, weight distribution and center-of-gravity height.</td></tr><tr><td>6 Aero &amp; Assistance</td><td>Aerodynamics plus ABS, traction control and ESC.</td></tr><tr><td>7 Control &amp; Displays</td><td>VehicleInput with the kit’s input actions, an optional camera preset, scene displays (drivetrain, energy, tires, setup menu F2).</td></tr><tr><td>8 Extras &amp; Racing</td><td>Driver hub, snapshot recorder, tire compounds, corner gear hint; optional damage, exhaust backfire and lights; race participant and AI driver.</td></tr><tr><td>9 Check &amp; Save</td><td>Setup Check against the reference database, then Save as Prefab.</td></tr></tbody></table></div>
+<p><img src="assets/docs/02.jpg" alt="Car Builder, step 1 Model: name, vehicle type and orientation; the circles in the Scene View mark the detected wheels" loading="lazy"></p>
+<p><em>Step 1 – Model. The blue arrow in the Scene View points forward; the circles mark the detected wheels.</em></p>
+<p><img src="assets/docs/03.jpg" alt="Car Builder, step 2 Body: mass, collider type and layers" loading="lazy"></p>
+<p><em>Step 2 – Body. Mass 0 uses the typical value of the vehicle type; collider Box, Convex Mesh or none.</em></p>
+<p><img src="assets/docs/04.jpg" alt="Car Builder, step 4 Engine &amp; Transmission: drive, engine position, differential, engine type and gearbox" loading="lazy"></p>
+<p><em>Step 4 – Engine &amp; Transmission. The engine gets typical values for the vehicle type; enter the real data in the Drivetrain Wizard afterwards.</em></p>
+<p><img src="assets/docs/05.jpg" alt="Car Builder, step 7 Control &amp; Displays: VehicleInput, camera preset and scene displays" loading="lazy"></p>
+<p><em>Step 7 – Control &amp; Displays.</em></p>
+<p><img src="assets/docs/06.jpg" alt="Car Builder, step 8 Extras &amp; Racing: base system, optional modules and race car settings" loading="lazy"></p>
+<p><em>Step 8 – Extras &amp; Racing.</em></p>
+<h3 id="model-orientation-and-wheel-detection">Model orientation and wheel detection</h3>
+<p>The builder finds wheels by name and position. If the result is wrong, two warnings tell you why:</p>
+<ul><li><p><em>Front and rear wheels are swapped</em> – the model front is set wrong in step 1.</p></li><li><p><em>Left and right are reversed</em> – same fix: change the orientation in step 1.</p></li></ul>
+<p>You can also assign each wheel by hand and press <strong>Wheels re-detect</strong> to start over.</p>
+<h3 id="wheels-rims-and-brakes">Wheels, rims and brakes</h3>
+<p>For the front and rear axle choose the wheel visual:</p>
+<ul><li><p><strong>Model</strong> – the wheel meshes of your model rotate with the physics wheel.</p></li><li><p><strong>Wheel Creator</strong> – SRK builds rim and tire in the measured size and hides the model wheel.</p></li></ul>
+<p>The <strong>Brake parts</strong> card (toggle on by default) finds brake discs and calipers by name: <em>disc</em>, <em>rotor</em>, <em>bremsscheibe</em> and <em>caliper</em>, <em>bremssattel</em>. Each part is matched to the nearest wheel. You can override any of the eight slots by hand, then press <strong>Apply to wheels</strong>.</p>
+<p>The builder creates pivots named <code>SRK-Disc FL</code>, <code>SRK-Caliper FL</code> and so on at the wheel center. Discs spin with the wheel and glow when hot; calipers do not spin.</p>
+<p><img src="assets/docs/07.jpg" alt="Car Builder, step 3 Wheels &amp; Axles: wheel meshes, brake discs and calipers, appearance, tires and brakes" loading="lazy"></p>
+<p><em>Step 3 – Wheels &amp; Axles with detected brake discs and calipers.</em></p>
+<h3 id="model-checklist">Model checklist</h3>
+<ul><li><p>One separate object per wheel (rim + tire), pivot at the wheel center.</p></li><li><p>Brake disc and caliper as separate objects with clear names.</p></li><li><p>A simple body collider (a few boxes or a low-poly mesh), not the render mesh.</p></li><li><p>Real-world scale: 1 unit = 1 m.</p></li></ul>
+<h3 id="fine-tuning-after-the-builder">Fine-tuning after the builder</h3>
+<p>The recommended order is <strong>Drivetrain Wizard</strong> (engine from a datasheet) → <strong>Chassis Wizard</strong> (springs, dampers, aero, brake balance) → test drive → <strong>Setup Check</strong>. All three open from step 9 and from the <strong>SimRacingKit › Setup</strong> menu.</p>
+<p><img src="assets/docs/08.jpg" alt="Car Builder, step 9 Check &amp; Save: setup check warnings with fix buttons, wizards and Save as Prefab" loading="lazy"></p>
+<p><em>Step 9 – Check &amp; Save. Each warning has a jump button (→) and, where possible, a fix button.</em></p>
+<h2 id="vehicle-systems">Vehicle systems</h2>
+<p>Each vehicle system is a component with small pipeline modules, and each module reads its values from a ScriptableObject preset, so one preset can drive many cars.</p>
+<p>The pattern is the same everywhere: <strong>System</strong> (the component on the car) → <strong>Modules</strong> (one job each, run in a fixed order every physics step) → <strong>Preset</strong> (the tunable values) → <strong>Runtime state</strong> (read by HUDs, dashboards and AI). Engine, clutch and gearbox sit on their own child objects, not on the car root.</p>
+<h3 id="systems-and-modules">Systems and modules</h3>
+<div class="tbl"><table><thead><tr><th>System</th><th>Modules</th></tr></thead><tbody><tr><td>Engine</td><td>Starter, RPM, Torque Curve, Manifold Pressure, Turbo (single/twin/quad), Supercharger, Intercooler, VVT, Thermal, Wear &amp; Oil, Fuel, Nitrous, ECU, Engine Brake, Effects</td></tr><tr><td>Electric / hybrid</td><td>Electric Motor, Battery, Inverter, Regeneration, Hybrid Control</td></tr><tr><td>Clutch</td><td>Engagement, Transfer, Thermal, Wear (anti-stall included)</td></tr><tr><td>Transmission</td><td>Selector, Shift, Auto Shift, Auto Reverse, Thermal, Wear, Torque; torque converter for automatics</td></tr><tr><td>Wheels &amp; axles</td><td>Wheel, Axle (differential, anti-roll bar), Center Differential, Tire Condition; presets for friction, suspension, brakes and fitment</td></tr><tr><td>Chassis</td><td>Dynamics, Center of Mass, Aero (active aero, DRS), Assists (ABS, TCS, ESC), Damage</td></tr><tr><td>Driver</td><td>VehicleInput, Driver Hub (player, AI and network input), Force Feedback</td></tr></tbody></table></div>
+<p>Every module has its own Inspector with a status header, so you can see at a glance what it does in Play mode.</p>
+<h3 id="setup-wizards">Setup wizards</h3>
+<div class="tbl"><table><thead><tr><th>Tool</th><th>Menu</th><th>Use it for</th></tr></thead><tbody><tr><td>Drivetrain Wizard</td><td>SimRacingKit › Setup › Drive Assist</td><td>Engine, clutch and gearbox from a datasheet (power, torque, rpm, gear ratios)</td></tr><tr><td>Chassis Wizard</td><td>SimRacingKit › Setup › Chassis Wizard</td><td>Springs, dampers, anti-roll bars, aero and brake balance from the vehicle class</td></tr><tr><td>Setup Check</td><td>SimRacingKit › Setup › Setup-Check</td><td>Compares the car with the reference database and lists problems with a jump-to button</td></tr><tr><td>Convert to electric drive</td><td>SimRacingKit › Setup › Convert to electric drive</td><td>Replaces the combustion engine with motor, battery and inverter</td></tr></tbody></table></div>
+<p>The wizards take their starting values from the <strong>Vehicle Reference Database</strong>, which holds archetypes from go-karts and road cars to GT3, LMP and Formula cars.</p>
+<h3 id="tires-by-class">Tires by class</h3>
+<p>Tire presets are made per racing class (F1, LMP, GT1, GT2, GT3, DTM, road, kart), as in real motorsport: all cars of a class share the same tire values. <strong>Vehicle Tire Compounds</strong> lists the compounds a car may use (race: Soft, Medium, Hard, Intermediate, Wet; road: Street, Sport, Semi-Slick, Wet).</p>
+<h3 id="wheel-creator">Wheel Creator</h3>
+<p>The Wheel Creator builds a rim and tire mesh in the measured wheel size, for models without usable wheels. It uses a smooth round tread profile.</p>
+<h3 id="physics-rate">Physics rate</h3>
+<p>The vehicle physics is tuned for a 200 Hz fixed timestep (0.005 s). Lower rates make stiff suspensions unstable.</p>
+<h2 id="cameras-mirrors">Cameras &amp; mirrors</h2>
+<p>One <strong>VehicleCameraController</strong> drives six camera views, and <strong>VehicleMirrorCamera</strong> renders real mirrors onto the car’s mirror glass; both follow whichever car is active.</p>
+<h3 id="camera-views">Camera views</h3>
+<div class="tbl"><table><thead><tr><th>View</th><th>Description</th></tr></thead><tbody><tr><td>Chase</td><td>Follow camera with speed effects, FOV change, acceleration lag, turn offset, G-force roll, look-ahead and collision</td></tr><tr><td>Orbit</td><td>Free orbit around the car</td></tr><tr><td>Cockpit</td><td>Driver’s eye, with engine-rpm shake</td></tr><tr><td>Hood</td><td>Camera on the bonnet</td></tr><tr><td>Bumper</td><td>Low camera at the front bumper</td></tr><tr><td>Roof</td><td>Camera above the roof</td></tr></tbody></table></div>
+<p>Press <strong>C</strong> to cycle views and <strong>V</strong> to look back. All values live in a <strong>Camera Preset</strong>. Without a preset, the Car Builder can generate one from the vehicle dimensions (step 7), or the controller uses its inline defaults.</p>
+<h3 id="mirrors-on-the-car">Mirrors on the car</h3>
+<p>Select the car and use <strong>GameObject › SimRacingKit › Set up vehicle mirrors</strong>, or the <strong>Find all mirrors &amp; create</strong> button in the mirror Inspector. It looks for glass named <em>mirror</em> or <em>spiegel</em> (object or material) and creates left, center and right mirror cameras.</p>
+<ul><li><p><strong>One mesh for both side mirrors?</strong> Use <strong>Split glass into left / right slot</strong>, otherwise both show the same picture.</p></li><li><p><strong>Glass is part of the door mesh?</strong> Use <strong>Pick mirror glass in Scene View</strong> and click the glass. The flat area around the click is cut out as its own mesh; <em>Glass edge angle</em> controls how far it grows.</p></li><li><p>The glass gets its own unlit mirror material at runtime. <strong>Glow</strong> keeps it readable in a dark cockpit.</p></li></ul>
+<h3 id="screen-rear-view-mirror">Screen rear-view mirror</h3>
+<p>For a mirror in the screen UI instead of on the car, open <strong>SimRacingKit › UI › Dashboard Builder</strong> and press <strong>Rear-view mirror (screen)</strong>. It creates a render texture, a RawImage on the canvas and an <em>SRK Rear Camera</em>, and links them to the camera controller. Toggle it with <strong>R</strong>.</p>
+<h3 id="tv-cameras-and-replay">TV cameras and replay</h3>
+<p>When the TV camera (<strong>T</strong>) or a replay takes over, the vehicle camera controller is disabled. It then also switches off the rear-view camera and hides the screen mirror, so no hidden camera keeps rendering.</p>
+<h3 id="mirror-performance">Mirror performance</h3>
+<p>Every mirror is a full extra camera. Each mirror and the screen rear camera render <strong>without shadows and without post-processing</strong> by default (<code>mirrorShadows</code>, <code>mirrorPostProcessing</code>). Further savings:</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td>Texture Height (64–1024, default 256)</td><td>Lower = cheaper</td></tr><tr><td>Render Every Nth Frame (1–8)</td><td>2 halves the mirror cost</td></tr><tr><td>Far Clip (default 400 m)</td><td>Shorter = fewer objects drawn</td></tr><tr><td>Only In Cockpit View</td><td>Mirrors render only in cockpit view</td></tr><tr><td>Only For Viewed Vehicle</td><td>Mirrors of other cars stay off</td></tr></tbody></table></div>
+<h2 id="cockpit-dashboards">Cockpit &amp; dashboards</h2>
+<p>SimRacingKit has two dashboard tools: <strong>Interior Dashboard</strong> animates the 3D cockpit of your car model, and the <strong>Dashboard Builder</strong> creates screen UI displays from ready-made blocks.</p>
+<h3 id="interior-dashboard-3d-cockpit">Interior Dashboard (3D cockpit)</h3>
+<p>Add the <strong>InteriorDashboard</strong> component to the car (or a cockpit child). Its Inspector has these sections:</p>
+<p><img src="assets/docs/09.jpg" alt="Interior Dashboard inspector: header with the count of needles, readouts, bars and signals, Expand all / Collapse all, Set up from object names, and the groups Calibrate needles, Create bars on a display, Setup tools, Vehicle &amp; Settings, Needles, Readouts, Bars, Shift Lights, Signals and Backlight" loading="lazy"></p>
+<p><em>The Interior Dashboard inspector: setup tools at the top, one group per display type below.</em></p>
+<div class="tbl"><table><thead><tr><th>Section</th><th>Drives</th></tr></thead><tbody><tr><td>Vehicle &amp; Settings</td><td>The car to read from, update rate</td></tr><tr><td>Needles</td><td>Rotating needles (speed, rpm, temperature, fuel, boost …) with calibration</td></tr><tr><td>Readouts</td><td>TextMeshPro texts (speed, gear, rpm, fuel, lap values)</td></tr><tr><td>Bars</td><td>Meshes scaled along one axis (throttle, brake, boost, oil …)</td></tr><tr><td>Shift Lights</td><td>A row of LEDs that light up with rpm</td></tr><tr><td>Signals</td><td>Warning and indicator lights (turn signals, high beam, ABS, TC, DRS)</td></tr><tr><td>Backlight</td><td>Instrument lighting that follows the headlights</td></tr><tr><td>Other</td><td>Miscellaneous helpers</td></tr></tbody></table></div>
+<p><img src="assets/docs/10.jpg" alt="Needles group: an Rpm needle with source Rpm, needle transform, rotation axis Z, value range 0 to 8000 (max from engine), angle range 0 to -270 degrees and response" loading="lazy"></p>
+<p><em>Needles: source, needle transform, axis, value range and angle range.</em></p>
+<p><img src="assets/docs/11.jpg" alt="Readouts group: a Boost readout with source Boost Bar, TextMeshPro text, format 0.00 and update interval, followed by Throttle, Injector, Oil temp, Fuel, Water temp, Load, Torque, Gear, Odometer and Trip" loading="lazy"></p>
+<p><em>Readouts: a data source written into a TextMeshPro text with a number format.</em></p>
+<p><strong>Expand all / Collapse all</strong> in the toolbar opens or closes every section.</p>
+<p><img src="assets/docs/12.jpg" alt="Shift Lights group: ten LED renderers sorted left to right, mode Renderer on/off, start 0.8 and full 0.96 of max rpm, a green-red-blue color gradient, blink at the limit at 10 Hz and emission" loading="lazy"></p>
+<p><em>Shift lights: LEDs light up from 80 % of max rpm and blink at the limiter.</em></p>
+<p><img src="assets/docs/13.jpg" alt="Backlight group: mode With headlights, five parts (renderer plus material slot), color, intensity and fade time" loading="lazy"></p>
+<p><em>Backlight: dials glow with the headlights. Materials without an emission map glow through their own texture, so black display backgrounds stay black.</em></p>
+<h3 id="set-up-from-object-names">Set up from object names</h3>
+<p>Press <strong>Set up from object names</strong> to fill the dashboard automatically. It looks for these names in the car:</p>
+<div class="tbl"><table><thead><tr><th>Object name</th><th>Becomes</th></tr></thead><tbody><tr><td><code>RPM1</code>, <code>ShiftLight1</code>, <code>LED1</code> … (renderers)</td><td>Shift lights, in number order</td></tr><tr><td><code>canvas_gas</code>, <code>throttle_bar</code>, <code>gas_bar</code></td><td>Throttle bar</td></tr><tr><td><code>canvas_brake</code>, <code>brake_bar</code></td><td>Brake bar</td></tr><tr><td>TMP text with <em>gear</em> in the name</td><td>Gear readout</td></tr><tr><td>TMP text with <em>speed</em> or <em>kmh</em></td><td>Speed readout</td></tr><tr><td>TMP text with <em>rpm</em></td><td>RPM readout</td></tr><tr><td>TMP text with <em>fuel</em> or <em>tank</em></td><td>Fuel readout</td></tr></tbody></table></div>
+<p>Existing entries are kept. For bars, the longest side of the mesh becomes the fill direction.</p>
+<h3 id="create-bars-on-a-display">Create bars on a display</h3>
+<p>The bar tool builds several bars on one display mesh at once. Each row has its own <strong>source</strong> popup, so you choose exactly which bars to create, for example <em>Boost</em> and <em>Oil</em>, or <em>Speed</em> and <em>Boost</em>. Range and number format are filled in from the source.</p>
+<p><img src="assets/docs/14.jpg" alt="Bars group: a Boost bar with source Boost Bar, bar transform, scale axis X, value range 0 to 1.5, grow from end and response" loading="lazy"></p>
+<p><em>Bars: a transform scaled along one axis between a minimum and maximum value.</em></p>
+<h3 id="data-sources">Data sources</h3>
+<p>Needles, readouts and bars can show any of these values:</p>
+<div class="tbl"><table><thead><tr><th>Group</th><th>Sources</th></tr></thead><tbody><tr><td>Speed &amp; engine</td><td>Speed km/h, Speed mph, RPM, RPM fraction, Gear, Engine load, Power kW, Torque Nm</td></tr><tr><td>Driver input</td><td>Throttle, Brake, Clutch, Handbrake, Steering</td></tr><tr><td>Fluids &amp; temperatures</td><td>Fuel litres, Fuel fraction, Engine temp °C, Oil temp °C, Intake air temp °C, Exhaust temp °C, Boost bar, Injector duty</td></tr><tr><td>Electric</td><td>Battery state of charge</td></tr><tr><td>Racing</td><td>DRS open</td></tr><tr><td>Odometer &amp; oil</td><td>Odometer km/miles, Trip km/miles, Oil condition</td></tr></tbody></table></div>
+<h3 id="dashboard-builder-screen-ui">Dashboard Builder (screen UI)</h3>
+<p>Open <strong>SimRacingKit › UI › Dashboard Builder</strong>, select a canvas or panel (or press <strong>New canvas</strong>) and click a template or block. Everything is built from Gauge Widgets, so values, colors and layout stay editable.</p>
+<ul><li><p><strong>Templates:</strong> GT3 display, Road speedometer, F1 wheel display.</p></li><li><p><strong>Blocks:</strong> Speed, Gear, RPM bar, RPM arc, Shift lights, Pedals, Tires (4), Delta, Position / lap, Fuel, BB / TC / ABS, Signals, MFD pages, Single value, Corner gear, Gap ahead / behind, Turbo gauge, Turbo bar, Oil / odometer, Odometer line.</p></li><li><p><strong>Race UI:</strong> builds the complete race HUD, or adds single missing elements.</p></li><li><p><strong>Rear-view mirror (screen):</strong> see <em>Cameras &amp; mirrors</em>.</p></li></ul>
+<p><img src="assets/docs/15.jpg" alt="Dashboard Builder window: target canvas, style colors for panel, accent, text and label, size, templates GT3 display, Road speedometer and F1 wheel display, and blocks such as Speed, Gear, RPM bar, RPM arc, Shift lights, Pedals, Tires, Delta, Fuel, MFD pages, Turbo gauge and Rear-view mirror" loading="lazy"></p>
+<p><em>Dashboard Builder: pick a style, then add a complete template or single blocks.</em></p>
+<p><img src="assets/docs/16.jpg" alt="Race UI section of the Dashboard Builder: Complete race UI plus single elements (standings, timing panel, start lights, messages, results, starting grid, pit menu, pit stop view, minimap, replay controls, sector popup, options menu, driver names), each marked with a check when it is already in the scene" loading="lazy"></p>
+<p><em>Race UI: missing elements are added to the scene’s Race UI; a check mark means the element already exists (click to select it).</em></p>
+<p>The Style row sets panel, accent, text and label colors and the size of new blocks.</p>
+<h3 id="legacy-gauges">Legacy gauges</h3>
+<p><code>VehicleGaugeBridge</code> and <code>SmartGauge</code> from older projects still work. Right-click the bridge component and choose <strong>Convert to Gauge Widgets</strong> to move to the new system.</p>
+<h2 id="lights">Lights</h2>
+<p>The <strong>Vehicle Light Module</strong> switches headlights, daytime running lights, tail, brake and reverse lights and indicators, and turns the headlights on by itself at night and in rain.</p>
+<p>Each light group has two parts: optional <strong>Light</strong> components that light up the world, and <strong>glowing lenses</strong> (renderers whose emission is driven). The lenses alone are often enough; real lights cost performance.</p>
+<p><img src="assets/docs/17.jpg" alt="Vehicle Light Module inspector: header with the current light state (Low), Expand all / Collapse all, Toggle lights and Hazard lights buttons, and the groups Set lights, Front headlights, Rear lights, Turn signals, Thresholds &amp; performance, Auto-Headlights and Runtime" loading="lazy"></p>
+<p><em>The Vehicle Light Module: the bar shows the current light state; Toggle lights and Hazard lights test in the editor.</em></p>
+<h3 id="quick-setup">Quick setup</h3>
+<ol><li><p>Add the module in Car Builder step 8, or add <strong>VehicleLightModule</strong> to the car root.</p></li><li><p>Press <strong>Assign by material name</strong> to find the lens renderers from their material names.</p></li><li><p>Press <strong>Check emission</strong> to see whether each lens material can glow.</p></li><li><p>Press <strong>Create missing lights</strong> (or <strong>Headlights</strong>, <strong>Rear</strong>, <strong>Indicators</strong>) to place Light objects under <em>Lights</em> at the body contour.</p></li><li><p>Turn on <strong>Show light handles</strong> to move lights in the Scene View. With <strong>Mirror left / right</strong> the partner light follows mirrored.</p></li><li><p>Use <strong>Preview (Edit Mode)</strong> to check the look without pressing Play.</p></li></ol>
+<h3 id="light-groups">Light groups</h3>
+<div class="tbl"><table><thead><tr><th>Group</th><th>Behaviour</th></tr></thead><tbody><tr><td>Low / high beam</td><td>Toggled by the player (L / K) or automatically; high-beam lenses can glow only with high beam</td></tr><tr><td>Daytime running lights</td><td><em>With engine</em> (default), <em>Always</em> or <em>Off</em>; dimmed to 30 % while the headlights are on</td></tr><tr><td>Tail lights</td><td>On with the headlights</td></tr><tr><td>Brake lights</td><td>On above 5 % brake input; may share the tail-light lens, which then glows brighter</td></tr><tr><td>Reverse lights</td><td>On in reverse gear</td></tr><tr><td>Indicators</td><td>Four corners, 1.5 Hz blink, auto-off after 10 s; hazard lights with J</td></tr></tbody></table></div>
+<p><img src="assets/docs/18.jpg" alt="Front headlights group: low beam, high beam, glowing lenses and high beam lenses lists, low and high beam intensity, emissive color, a High beam toggle, and daytime running lights with mode With Engine, DRL lenses, optional DRL lights, dimming with headlights, intensity and color" loading="lazy"></p>
+<p><em>Front: low and high beam, lenses and daytime running lights.</em></p>
+<p><img src="assets/docs/19.jpg" alt="Rear lights group: tail, brake and reverse lights and their lenses, intensities and colors for tail, brake and reverse light" loading="lazy"></p>
+<p><em>Rear: tail, brake and reverse lights, each with its own intensity and color.</em></p>
+<p><img src="assets/docs/20.jpg" alt="Turn signals group: lights and lenses for front left, front right, rear left and rear right, intensity, color, blink frequency, auto-off time and Left / Right test buttons" loading="lazy"></p>
+<p><em>Turn signals: four corners, blink frequency, auto-off and test buttons.</em></p>
+<h3 id="automatic-headlights">Automatic headlights</h3>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Default</th></tr></thead><tbody><tr><td>Responsibility</td><td>From race entry: only AI cars switch automatically; <em>Always AI</em> for traffic, <em>Always player</em> to disable</td></tr><tr><td>Night automatic</td><td>On from 19:00, off from 07:00</td></tr><tr><td>Bad weather</td><td>On from rain intensity 0.3 (light rain 0.35, heavy rain 0.75, storm 1.0)</td></tr></tbody></table></div>
+<p>The time-of-day and weather sources are found in the scene automatically (DayNightController and WeatherManager).</p>
+<h3 id="performance">Performance</h3>
+<p><strong>Light cull distance</strong> (default 80 m) switches real Light components off beyond that distance from the camera; the lenses keep glowing. With many cars on track, keep real lights to the headlights only.</p>
+<h2 id="weather-wet-track">Weather &amp; wet track</h2>
+<p><img src="assets/docs/21.jpg" alt="Sport_Car on the wet demo track in light rain: dark wet asphalt with headlight and tail-light reflections, tyre spray and lens drops" loading="lazy"></p>
+<p>The <strong>WeatherManager</strong> is the single source of weather values; every other weather component, the tires and the track read from it. Rain builds a water film in millimetres, the tires lose grip and can aquaplane, and the racing line dries first where cars drive.</p>
+<h3 id="weather-components">Weather components</h3>
+<div class="tbl"><table><thead><tr><th>Component</th><th>Job</th></tr></thead><tbody><tr><td>WeatherManager</td><td>Current state (rain, wind, temperatures, water film in mm), blends between Weather State Presets</td></tr><tr><td>DayNightController</td><td>Sun, moon, sky and ambient light by time of day</td></tr><tr><td>CloudSystem</td><td>Cloud cover that follows the weather state</td></tr><tr><td>RainController / RainSplashController</td><td>Rain particles around the camera, splashes on the ground</td></tr><tr><td>LightningController</td><td>Lightning flashes with thunder delayed by distance</td></tr><tr><td>WeatherAudioController</td><td>Rain and wind loops, muffled inside dry zones</td></tr><tr><td>WeatherFogController</td><td>Fog and visibility</td></tr><tr><td>WetMaterialController</td><td>Darkens and glosses scene materials when wet</td></tr><tr><td>DryZone / DryZoneDetector</td><td>Roofed areas (pit garages, tunnels) with no rain and no drops on the car</td></tr><tr><td>CameraRainOverlay</td><td>Drops on the camera lens with refraction and spray from cars ahead</td></tr></tbody></table></div>
+<p><img src="assets/docs/22.jpg" alt="Weather Manager inspector: base settings with start weather, transition duration and vehicle search interval, and the weather presets Dry, Cloudy, Light rain, Heavy rain and Storm, each with a bar showing clouds, rain, wetness, temperature drop and wind, plus Create and assign presets" loading="lazy"></p>
+<p><em>Weather Manager: start weather, transition time and one preset per weather state.</em></p>
+<p><img src="assets/docs/23.jpg" alt="Wind and Ambient Temperature groups: wind direction and gusts, base temperature with the effective temperature per weather state, and track temperature with base offset, sun heating, wet cooling and a preview for base, sun and wet track" loading="lazy"></p>
+<p><em>Wind, ambient and track temperature with live previews per weather state.</em></p>
+<p><img src="assets/docs/24.jpg" alt="Track wetness and Grip &amp; Cooling groups: water film depth, saturation and rise rate, drying rate with temperature, sun and wind bonus, sky reflections dimming, reference wet grip and rain cooling multiplier" loading="lazy"></p>
+<p><em>Track wetness: water depth in millimetres, drying, sky reflection dimming in bad weather, grip display and rain cooling.</em></p>
+<p>CameraRainOverlay needs <strong>Opaque Texture</strong> on in the URP asset (Project Setup does this).</p>
+<h3 id="grip-in-the-wet">Grip in the wet</h3>
+<p>Wet grip comes from the tire’s friction preset, not from a global factor. The water depth under each tire is read from the track, and aquaplaning starts at a speed that depends on tire pressure and water depth (Horne formula). The water film dries by track temperature, sun and wind.</p>
+<p><img src="assets/docs/25.jpg" alt="Sport_Car on a wet track: dark asphalt with rain rings, tail-light reflections in the water film, headlight beam and spray" loading="lazy"></p>
+<p><em>Wet track: water film with rain rings and reflections, headlights and spray.</em></p>
+<h3 id="drying-racing-line-trackwatermap">Drying racing line (TrackWaterMap)</h3>
+<p><strong>TrackWaterMap</strong> stores water height along the track in a grid of cells. Every tire pushes water away, so the line the cars drive dries first. It needs the track’s <strong>TrackData</strong> (from the Track Builder) and publishes the result to the road shader as the global texture <code>_SRKWaterMap</code>.</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td>Lateral Cells</td><td>21</td><td>Cells across the track width</td></tr><tr><td>Cell Length</td><td>1 m</td><td>Smaller = finer line, more CPU</td></tr><tr><td>Update Interval</td><td>0.1 s</td><td>Simulation step</td></tr><tr><td>Tire Displacement</td><td>3 mm/s</td><td>How fast a tire clears water</td></tr><tr><td>Crown / Edge Drainage</td><td>1.2 / 0.75</td><td>Water runs off the road camber</td></tr><tr><td>Texture Resolution</td><td>2048</td><td>Raise for long tracks if the line looks blocky</td></tr><tr><td>Wet Darkening / Smoothness</td><td>0.35 / 0.8</td><td>Look of the wet asphalt</td></tr><tr><td>Puddle Threshold</td><td>1 mm</td><td>Water depth where puddles appear</td></tr></tbody></table></div>
+<p>The road material must use the SimRacingKit asphalt shader (or the patched demo-track shader) to show the wet line.</p>
+<h3 id="windscreen-rain-and-wipers">Windscreen rain and wipers</h3>
+<p><strong>WindscreenRain</strong> draws drops on the windscreen, rear and side windows. Drops run with speed and wind, and side windows get their own streaks. <strong>Debug view</strong> colors the glass: green windscreen, orange rear window, blue side windows.</p>
+<p><img src="assets/docs/26.jpg" alt="Windscreen Rain inspector: header with window and wiper count and the current drop amount, Debug view toggle, and the groups Glass (glass renderers, rain material), Drops (max amount, size, density, refraction, softness, wet film), Running (idle drip, wind stall, max wind drip, response) and Side Windows" loading="lazy"></p>
+<p><em>Windscreen Rain: glass, drops, running water and side windows.</em></p>
+<p>Up to three wipers are supported. Modes: <em>Off</em>, <em>Auto</em> (follows the rain), <em>Interval</em>, <em>Slow</em>, <em>Fast</em>; the player switches with <strong>U</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Wiper field</th><th>Meaning</th></tr></thead><tbody><tr><td>Pivot</td><td>Empty Transform at the foot of the wiper (the spindle)</td></tr><tr><td>Glass</td><td>Front or rear window</td></tr><tr><td>Inner / Outer Radius</td><td>Where the blade starts and ends, measured from the pivot (m)</td></tr><tr><td>Park Angle / Sweep Angle</td><td>Parked direction and swept angle (degrees)</td></tr><tr><td>Delay</td><td>Offset within the cycle, for opposed wipers</td></tr><tr><td>Interval Only</td><td>Always wipe at interval speed (rear wiper)</td></tr><tr><td>Arm</td><td>Optional wiper model that rotates with the blade</td></tr><tr><td>Arm Axis / Arm Invert</td><td>Local rotation axis of the model and its direction</td></tr><tr><td>Arm Park Offset</td><td>Rotation from the modelled pose to the park position</td></tr></tbody></table></div>
+<p><img src="assets/docs/27.jpg" alt="Wipers group: wiper mode Auto, player can switch wipers, regrow time, and one wiper with pivot, glass, inner and outer radius, park and sweep angle, delay, arm, arm axis, park offset and blade direction" loading="lazy"></p>
+<p><em>Wipers: mode, and per wiper the pivot, wiped area (radii and angles) and the arm. The visual wiper setup works outside Play Mode.</em></p>
+<h3 id="modelling-a-wiper">Modelling a wiper</h3>
+<ul><li><p>One object per wiper (arm + blade), with its <strong>pivot exactly on the spindle</strong>.</p></li><li><p>Model it in the parked pose; correct small differences with <em>Arm Park Offset</em>.</p></li><li><p>Press <strong>Detect blade from model</strong> to read the blade direction and radii.</p></li><li><p>If the wiper sweeps across the bonnet instead of the glass, tick <strong>Arm Invert</strong>.</p></li></ul>
+<h2 id="racing">Racing</h2>
+<p>The racing system turns a track model into a race: the <strong>Track Builder</strong> measures the track and computes the racing line, and <strong>Race Session</strong> runs practice, qualifying and races with AI drivers, timing, pit stops and flags.</p>
+<p><img src="assets/docs/28.jpg" alt="Ten AI-driven Sport_Cars leaving the grid on the demo track at the start of a race" loading="lazy"></p>
+<p><em>Race start: ten AI drivers leave the grid.</em></p>
+<h3 id="workflow">Workflow</h3>
+<ol><li><p><strong>Scene Builder</strong> (SimRacingKit › Scene Builder) – six steps: Scene, Base, Weather, Track (incl. surfaces), Race, Check. <strong>Build All</strong> runs them in one go.</p></li><li><p><strong>Track Builder</strong> – build the track data (below).</p></li><li><p><strong>Create Pit Lane</strong> – SimRacingKit › Racing › Create Pit Lane.</p></li><li><p><strong>Make Race Car</strong> – adds race participant and AI driver to each car (also Car Builder step 8).</p></li><li><p><strong>Create Race Session</strong> and <strong>Create Race UI</strong> – SimRacingKit › Racing.</p></li><li><p>Optional: <strong>Create Track Cameras</strong> for TV views and replays.</p></li></ol>
+<h3 id="track-builder">Track Builder</h3>
+<p>The Track Builder works in four modules, in order:</p>
+<div class="tbl"><table><thead><tr><th>Module</th><th>Result</th></tr></thead><tbody><tr><td>1 Scan</td><td>Finds the drivable track surface and its edges from the track mesh</td></tr><tr><td>2 Measure</td><td>Center line, track width and length</td></tr><tr><td>3 Racing Line</td><td>Ideal line computed by optimisation (not by corner detection)</td></tr><tr><td>4 Speed</td><td>Speed profile with braking points along the line</td></tr></tbody></table></div>
+<p>The result is saved as <strong>TrackData</strong>, which the racing line display, AI, TrackWaterMap and corner gear hint all use. <strong>Snap Center</strong> and <strong>Snap Racing Line</strong> press the splines onto the track mesh. Overpasses and pit lanes are supported.</p>
+<p><img src="assets/docs/29.jpg" alt="Race Track inspector: status Ready with 4644 m and 3 sectors, track data asset and start/finish distance, sector count with equal or custom sectors and their ranges, and grid settings for pole distance behind the line, row spacing, lateral offset and drop height" loading="lazy"></p>
+<p><em>Race Track: track data, start/finish, sectors and starting grid. Select the object to see the grid slots in the Scene view.</em></p>
+<h3 id="racing-line-and-driving-aids">Racing line and driving aids</h3>
+<ul><li><p><strong>RacingLineDisplay</strong> shows the line as GPU-instanced arrows, colored by braking and throttle. Braking points adapt to the car through its <strong>Vehicle Performance Module</strong>, which reads grip and power from the car itself.</p></li><li><p><strong>Corner Gear Hint</strong> shows the gear and braking point for the next corner.</p></li></ul>
+<h3 id="race-session">Race Session</h3>
+<div class="tbl"><table><thead><tr><th>Area</th><th>Main settings</th></tr></thead><tbody><tr><td>Session</td><td>Practice, qualifying or race; time limit, laps, start on Play or on a start button</td></tr><tr><td>Start</td><td>Grid placement, start lights, lights-out hold, false-start distance and penalty</td></tr><tr><td>Rules</td><td>Track limits, yellow flags and VSC, blue flags</td></tr><tr><td>Pit</td><td>Player pit mode (needs a pit lane)</td></tr><tr><td>AI racecraft</td><td>Slipstream, aggression, late braking, defending, mistakes under pressure, own line per driver</td></tr><tr><td>Finish</td><td>End after the winner, cool-down lap, park in own pit box</td></tr><tr><td>Entries</td><td>Car and driver database, starter list, racing class and minimum performance points</td></tr><tr><td>Recording</td><td>Replay and ghost laps</td></tr></tbody></table></div>
+<p><img src="assets/docs/30.jpg" alt="Race menu before the start: grid with driver, car, team and performance points, track map with length and sectors, Vehicle Setup, Options and Start Race buttons" loading="lazy"></p>
+<p><em>The race menu: starting grid, track map, vehicle setup and options.</em></p>
+<p><img src="assets/docs/31.jpg" alt="Race Session inspector: status Running, groups Session, Entries, Player Career &amp; Rewards, Yellow Flags &amp; VSC, Track Limits, Pit Lane, AI Racecraft and Finish (end after the winner, finish timeout, AI cool-down lap and speed, park in the pit box), and the Live card with state, session time, fastest lap, standings and Restart session" loading="lazy"></p>
+<p><em>Race Session: one group per topic, plus live state and a restart button in Play Mode.</em></p>
+<p><img src="assets/docs/32.jpg" alt="Session and Entries groups: session type, race track, time limit, out lap, start engines, start on play, wait for start button, car and driver databases, spawn starter list, replay and ghost, category and PP rules, entry mode and the starter list with car, driver and AI or player per slot" loading="lazy"></p>
+<p><em>Session and entries: type, start options, databases, replay and ghost, entry rules and the starter list.</em></p>
+<p><img src="assets/docs/33.jpg" alt="Player Career &amp; Rewards group: points per position, fastest lap point, credits per position, finish, lap, pole, fastest lap, clean race and level up credits, reference race distance in km, difficulty multiplier, XP values and rating change (Elo K)" loading="lazy"></p>
+<p><em>Player career and rewards: points, credits, XP and rating per session.</em></p>
+<p><img src="assets/docs/34.jpg" alt="Yellow Flags &amp; VSC group with labels and units: detection (slow below km/h, no detection after start), local yellow zone before and after the incident in metres, VSC rules (stopped car time, VSC speed share, max km/h, min. duration), safety car rules (type Driven, SC max speed, corner grip in g, gap in the queue in m, min. laps, unlapping) and player penalty" loading="lazy"></p>
+<p><em>Flag rules: local yellow, VSC and safety car, with live buttons for testing.</em></p>
+<p><img src="assets/docs/35.jpg" alt="Track Limits, Pit Lane and AI Racecraft groups: track limit tolerance, cutting detection and penalties, the pit lane with player pit mode, slipstream, aggression, late braking, defending, mistakes, blue flags, line variety and driver development" loading="lazy"></p>
+<p><em>Track limits, pit lane link and AI racecraft settings for the whole field.</em></p>
+<p>A <strong>Race Weekend</strong> links practice, qualifying and race into one event. A <strong>Race Championship</strong> is a season of race weekends with points.</p>
+<h3 id="pit-lane">Pit lane</h3>
+<p><strong>Race Pit Lane</strong> is a path from pit entry to pit exit with a speed limit zone, automatic pit limiter, blend lines with penalties and pit boxes. Boxes are placed at a set spacing or one by one. In practice and qualifying cars start in their box; AI cars leave in groups.</p>
+<p><img src="assets/docs/36.jpg" alt="Scene view of the demo pit lane from above: labelled markers for AI turn-in, AI in, entry blend start, pit entry, speed limit start, first box, boxes 1 to 10, last box, speed limit end, pit exit, exit blend, exit blend end, AI 1 and AI merge, with the path points in yellow and the blend lines in white along the track edge" loading="lazy"></p>
+<p><em>The pit lane in the Scene view: every marker is labelled and can be dragged. White lines along the track edge are the entry and exit blend lines.</em></p>
+<p><img src="assets/docs/37.jpg" alt="Race Pit Lane inspector: header with path length, point count and box count, and the Place in scene card with the pit surface layer and step-by-step buttons for pit entry, pit exit, speed limit start and end, first and last box, entry blend start and exit blend end" loading="lazy"></p>
+<p><em>Place in scene: click a button, then the spot on the pit lane road in the Scene view. Steps already done show a green check.</em></p>
+<p><img src="assets/docs/38.jpg" alt="Path and Follow track sections: width, smooth curve, point list tools (add, insert, remove, snap to ground, reverse, fewer points, clear) and automatic path building with Trace Surface or Parallel To Track" loading="lazy"></p>
+<p><em>Path: the first point is the pit entry, the last the pit exit. If they are swapped, a warning with a Reverse button appears here.</em></p>
+<p><img src="assets/docs/39.jpg" alt="Speed limit section: limit in km/h, zone start after entry and end before exit, automatic pit limiter, tolerance and speeding penalty" loading="lazy"></p>
+<p><em>Speed limit zone with automatic limiter and penalty.</em></p>
+<p><img src="assets/docs/40.jpg" alt="Pit Boxes and AI Paths sections: box count, first box, spacing, side, offset, stop radius, practice start in the box with AI leaving in groups, and the AI entry and exit waypoint lists" loading="lazy"></p>
+<p><em>Pit boxes and the AI waypoints from the racing line into the pit entry and from the exit back onto the track.</em></p>
+<p><img src="assets/docs/41.jpg" alt="Pit Stop section: base time, tire change, brake pads, refuel with fill level and rate, repair damage and practice always service" loading="lazy"></p>
+<p><em>Pit stop times: fuel and tires run in parallel, repairs add to the time.</em></p>
+<h3 id="databases">Databases</h3>
+<ul><li><p><strong>Car Database</strong> – the cars available for races, with class and performance points.</p></li><li><p><strong>Driver Database</strong> (SimRacingKit › Database › Driver Database) – AI driver names, skill and style.</p></li></ul>
+<h2 id="odometer-engine-oil">Odometer &amp; engine oil</h2>
+<p>Every player car keeps its mileage between sessions, and its engine oil ages with distance: old oil costs up to 6 % torque until the oil is changed.</p>
+<h3 id="vehicle-odometer">Vehicle Odometer</h3>
+<p><strong>VehicleOdometer</strong> counts distance over the driven wheels, like a real odometer, so wheelspin counts too. It saves total mileage, trip and the oil state as one JSON file per car in <code>persistentDataPath/SimRacingKit/Mileage</code>, every 15 s while driving, on disable and on quit.</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Save ID</td><td>empty</td><td>Empty = vehicle name, so all cars of one prefab share one mileage. A garage system can give each car its own ID.</td></tr><tr><td>Only Player Vehicles</td><td>on</td><td>Saves only while the player drives the car</td></tr><tr><td>Also For AI</td><td>off</td><td>Saves for AI cars too (for testing)</td></tr><tr><td>Auto Save Interval</td><td>15 s</td><td>Time between automatic saves</td></tr><tr><td>Start Km</td><td>0</td><td>Mileage of a new car, used when nothing is saved yet</td></tr></tbody></table></div>
+<p>Inspector buttons: <strong>Reset trip</strong>, <strong>Save now</strong>, <strong>Open save folder</strong>, <strong>Reset to new car</strong>.</p>
+<h3 id="engine-oil-wear-module">Engine oil (Wear Module)</h3>
+<p>The oil settings live in the engine’s <strong>Wear Preset</strong> under <em>Engine oil</em>.</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Enable Oil Wear</td><td>on</td><td>Oil ages with distance</td></tr><tr><td>Oil Life</td><td>1250 km</td><td>Distance until fresh oil is fully worn at normal driving</td></tr><tr><td>Power Loss Starts Below</td><td>0.6</td><td>Oil condition where power loss begins (about 500 km with defaults)</td></tr><tr><td>Max Power Loss</td><td>0.06</td><td>Torque loss with fully worn oil (–6 %)</td></tr><tr><td>High RPM Wear Factor</td><td>2</td><td>Faster wear at high rpm (rises with rpm²)</td></tr><tr><td>Overheat Wear Factor</td><td>3</td><td>Faster wear when the engine overheats or oil is above 130 °C</td></tr><tr><td>Limiter Wear Factor</td><td>2</td><td>Faster wear above the over-rev rpm</td></tr><tr><td>Oil Change Warning Below</td><td>0.35</td><td>Warning in the UI and dashboard</td></tr></tbody></table></div>
+<p>From code, call <code>WearModule.ChangeOil()</code> to fit fresh oil (for example from a garage or pit menu). <code>OilCondition</code>, <code>OilKmSinceChange</code> and <code>OilChangeRecommended</code> are available for your UI.</p>
+<h3 id="showing-it">Showing it</h3>
+<ul><li><p><strong>Interior Dashboard:</strong> sources <em>Odometer km/miles</em>, <em>Trip km/miles</em> and <em>Oil condition</em>.</p></li><li><p><strong>Dashboard Builder:</strong> blocks <em>Oil / odometer</em> and <em>Odometer line</em>.</p></li></ul>
+<h2 id="scene-manager">Scene manager</h2>
+<p>One <strong>SimRacingKit_SceneManager</strong> per scene decides which car the player drives and hands everything that follows the player over to it: camera, input, instruments, racing line, mirrors and audio listener.</p>
+<h3 id="vehicles">Vehicles</h3>
+<ul><li><p>With <strong>Collect Scene Vehicles Automatically</strong> on and an empty list, every VehicleController in the scene is picked up at start.</p></li><li><p><strong>Select Start Vehicle</strong> sets the car the player starts in.</p></li><li><p>Optional <strong>Prefabs &amp; Spawn</strong>: cars spawned at start or live (<strong>Spawn &amp; Activate</strong>, <strong>Remove active</strong>) at the spawn points.</p></li></ul>
+<h3 id="what-follows-the-active-car">What follows the active car</h3>
+<div class="tbl"><table><thead><tr><th>Consumer</th><th>Behaviour on switch</th></tr></thead><tbody><tr><td>Vehicle camera</td><td>Moves to the new car (optionally snaps instead of blending)</td></tr><tr><td>VehicleInput</td><td>Only the active car reads player input</td></tr><tr><td>Gauge bridge / MFD / scene displays</td><td>Show the new car’s values</td></tr><tr><td>Racing Line Display</td><td>Uses the new car’s braking points</td></tr><tr><td>Mirrors</td><td>Bound to the camera; mirrors of inactive cars switch off</td></tr><tr><td>Audio Listener</td><td>Attaches to the new car</td></tr><tr><td>Weather Manager</td><td>The car is registered for spray and wet effects</td></tr></tbody></table></div>
+<p>All consumers are found automatically when left empty (<strong>Search for Consumers</strong>).</p>
+<p><strong>Deactivate Inactive Vehicle Objects</strong> switches the other cars off completely. Turn it off when AI or traffic cars should keep driving.</p>
+<h3 id="keys">Keys</h3>
+<p>Tab (next car), ^ (previous car) and Backspace (reset car) come from the <em>Vehicle</em> map of <code>SimRacingKit_VehicleInputActions</code>. From code use <code>SetActiveVehicle</code>, <code>NextVehicle</code> and <code>PreviousVehicle</code>.</p>
+<h3 id="global-control-settings">Global control settings</h3>
+<p>These values are set once here and passed on to every car, so you do not set them per vehicle:</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Notes</th></tr></thead><tbody><tr><td>Physics rate</td><td>Set on start; 200 Hz recommended, at least 100 Hz</td></tr><tr><td>Control scheme</td><td>Gamepad, keyboard or steering wheel</td></tr><tr><td>Steer smoothing</td><td>Gamepad and keyboard only; a wheel is read unsmoothed</td></tr><tr><td>Pedal deadzone</td><td>For worn or noisy pedals</td></tr><tr><td>Steering wheel rotation range</td><td>As set in the wheel driver, e.g. 900° for Logitech G29/G920</td></tr><tr><td>Match vehicle steering range</td><td>Wheel rotation matches the car’s steering lock 1:1</td></tr><tr><td>Load saved choice on start</td><td>Keeps the player’s input choice between sessions</td></tr></tbody></table></div>
+<h2 id="audio">Audio</h2>
+<p>All vehicle sounds are synthesized in real time: engine, exhaust, turbo, gearbox, wind and tires need no audio clips and follow the physics directly.</p>
+<h3 id="engine-sound">Engine sound</h3>
+<p>The <strong>Engine Effects Module</strong> plays the engine. Set its Engine Effects Preset to <em>Sound Source = Synthesized</em> and assign an <strong>Engine Synth Preset</strong>. The preset describes engine type and layout, exhaust, muffler, intake, afterfire, turbo, diesel character, electric motor and hybrid parts. Changes are heard live in Play mode.</p>
+<p>Create a ready-made set with <strong>SimRacingKit › Audio › Create Engine Synth Presets</strong>. It writes presets to <code>ScriptableObjects/EngineSynth</code>:</p>
+<div class="tbl"><table><thead><tr><th>Group</th><th>Presets</th></tr></thead><tbody><tr><td>Petrol</td><td>V8 cross-plane, V8 flat-plane, Boxer 4, Boxer 6, I4 high-rev, Rotary 2, Rotary 3</td></tr><tr><td>Diesel</td><td>R4 TDI, R6, V6 TDI, V8, V12 race</td></tr><tr><td>Electric</td><td>EV road, EV sport, EV formula</td></tr><tr><td>Hybrid</td><td>V6 with MGU-K</td></tr></tbody></table></div>
+<h3 id="gearbox-wind-and-tires">Gearbox, wind and tires</h3>
+<div class="tbl"><table><thead><tr><th>Component</th><th>Sounds</th><th>Preset menu</th></tr></thead><tbody><tr><td>VehicleSoundFx</td><td>Wind, gear change, gear whine</td><td>Audio › Create Vehicle Sound Fx Presets</td></tr><tr><td>VehicleTireSound</td><td>Squeal, scrubbing of locked wheels, rolling noise per surface, kerbs and bumps, wet spray</td><td>Audio › Create Vehicle Tire Sound Presets</td></tr></tbody></table></div>
+<p>Put both on the car next to the VehicleController, or use <strong>Add … To Selection</strong> in the Audio menu.</p>
+<p>Sounds depend on the camera view: inside the car, camera on the car and outside sound different. Wind plays only for the car the camera follows.</p>
+<h3 id="many-cars-on-track">Many cars on track</h3>
+<p>Every synthesized voice costs CPU on the audio thread. Two systems keep a full grid smooth:</p>
+<ul><li><p><strong>Voice budget:</strong> only a limited number of cars play tire and gearbox sounds at once. The followed car always plays, the others by distance. Cars over the limit fade out in 0.3 s and pause.</p></li><li><p><strong>Worker threads:</strong> synthesis runs ahead on worker threads, and the audio thread only mixes the result. Sound is about 30 ms late, which you do not hear.</p></li></ul>
+<p>If you hear crackling, lower Max Tire Voices in the tire sound preset or check the DSP buffer size in Project Settings › Audio.</p>
+<p>Replays play the recorded engine, gearbox and tire states, including slow motion.</p>
+<h2 id="steering-wheels-force-feedback">Steering wheels &amp; force feedback</h2>
+<p>Steering wheels work through the Unity Input System, and force feedback comes from the car’s physics: the steering force is the self-aligning torque of the front tires, sent to the wheel up to 500 times per second.</p>
+<p>Tested with the Logitech G29; other DirectInput wheels (G27, G920, Thrustmaster, Fanatec) should work the same way. Force feedback is Windows only. On macOS and Linux the component does nothing and causes no errors.</p>
+<h3 id="setup">Setup</h3>
+<ol><li><p>Set the wheel’s rotation in the driver software (G29: 900°) and the same value in the <strong>Scene manager</strong> under <em>Steering Wheel Rotation Range</em>.</p></li><li><p>Set <em>Control Scheme</em> to the steering wheel (or let the player choose in the demo’s setup dialog).</p></li><li><p>Add <strong>VehicleForceFeedbackModule</strong> once to the scene, on the same object as the Scene manager. It binds itself to the active car; car prefabs need nothing extra.</p></li><li><p>If several input devices are connected, enter part of the wheel’s product name under <em>Device</em> (see Window › Analysis › Input Debugger).</p></li></ol>
+<h3 id="force-feedback-settings">Force feedback settings</h3>
+<div class="tbl"><table><thead><tr><th>Group</th><th>What it does</th></tr></thead><tbody><tr><td>Force</td><td>Overall gain; scaling <em>Vehicle</em> (computed from front axle load, grip and pneumatic trail, so a kart and a GT feel equally strong at the limit) or a fixed torque; filter, slew rate and minimum force against the motor’s dead zone</td></tr><tr><td>Steering lock</td><td>Soft end stop at the car’s steering range (kart about 200°, GT3 about 540°)</td></tr><tr><td>Standstill steering</td><td>Extra heaviness when parking, fades out with speed</td></tr><tr><td>High-speed damping</td><td>Calms the wheel at high speed</td></tr><tr><td>Damping</td><td>Resistance proportional to how fast the wheel turns</td></tr><tr><td>Rumble</td><td>Vibration on kerbs and when the front tires reach the grip limit</td></tr><tr><td>Collision jolt</td><td>Short jolt on impacts (needs the Damage Module)</td></tr></tbody></table></div>
+<p>If counter-steering feels “the wrong way round”, use the invert option. The Inspector shows the live force and warns when the signal clips; lower the gain until clipping stops.</p>
+<h3 id="gamepad-and-keyboard">Gamepad and keyboard</h3>
+<p>Steer smoothing in the Scene manager applies to gamepad and keyboard only; a steering wheel is read directly. The pedal deadzone applies to all pedals and triggers.</p>
+<h2 id="telemetry-hud">Telemetry &amp; HUD</h2>
+<p>SimRacingKit ships ready-made in-game displays that follow the active car and show only what it has: combustion, hybrid or electric drive.</p>
+<p>Place them once with the Car Builder (step 7, <em>Create Scene Displays</em>). They sit on one shared object and need no canvas or panel setup. Displays left on single cars step back automatically.</p>
+<h3 id="in-game-displays">In-game displays</h3>
+<div class="tbl"><table><thead><tr><th>Display</th><th>Key</th><th>Shows</th></tr></thead><tbody><tr><td>Engine HUD</td><td>F5</td><td>Engine (rpm, power, torque, boost, temperatures, warnings), fuel (consumption, range), clutch, gearbox</td></tr><tr><td>Energy HUD</td><td>F5</td><td>Battery charge, motor power and regeneration, range (electric and hybrid cars)</td></tr><tr><td>Tires &amp; Brakes</td><td>F5</td><td>Per wheel: surface temperature in three zones, core temperature, pressure, wear, brake temperature</td></tr><tr><td>Driving aids</td><td>–</td><td>ABS, TCS, ESC, engine-drag control, launch control, steering aid: on, off or intervening</td></tr><tr><td>Weather HUD</td><td>F6</td><td>Current weather, track wetness under the car, forecast timeline, recommended tire compound</td></tr><tr><td>Setup menu</td><td>F2</td><td>Live tuning in GT style: tires, suspension, aero, differential, gearbox, brakes, engine and electronics, saved setups</td></tr><tr><td>MFD</td><td>Page Up / Page Down</td><td>Fuel mixture, tires, brake balance and more; adjust with Home / End</td></tr><tr><td>Radar</td><td>F4</td><td>Cars around you, with side warnings. F4 cycles Auto (only when cars are near), Always on, Off</td></tr></tbody></table></div>
+<p>The Weather HUD has three modes: <em>Auto</em> shows it only when it rains, the track is wet or rain is forecast; <em>On</em>; <em>Off</em>.</p>
+<h3 id="setup-menu-f2">Setup menu (F2)</h3>
+<p>Every change works immediately, and each value shows its difference from the base setup. Tire and brake options come from the catalogues in the menu’s Inspector; the stock part is always available. Setups can be saved and loaded.</p>
+<h3 id="developer-telemetry">Developer telemetry</h3>
+<ul><li><p><strong>TelemetryOverlay</strong> – all vehicle values as a text overlay with collapsible categories. Add it to the car; F7 shows or hides it.</p></li><li><p><strong>TelemetryGraph</strong> – live graphs of slip, forces, the tire curve, friction circle and G-force. F8 shows or hides it, F9 switches the graph.</p></li><li><p><strong>Drivetrain Diagnostics</strong> and <strong>Wheel Symmetry Diag</strong> – Inspector tools for checking a new car.</p></li></ul>
+<h3 id="hud-size">HUD size</h3>
+<p><strong>VehicleHudScale</strong> on the displays canvas scales all elements together and each one separately.</p>
+<h2 id="scripting">Scripting</h2>
+<p>Your own code reads cars through <strong>VehicleController</strong>, switches cars through <strong>SimRacingKit_SceneManager</strong>, and drives cars by registering an <strong>IVehicleDriver</strong> with the car’s <strong>VehicleDriverHub</strong>.</p>
+<p>Namespaces: <code>SimRacingKit.Vehicle</code> for vehicle types, <code>SimRacingKit</code> for the scene manager. The full source is included; every public member has an XML comment.</p>
+<h3 id="reading-a-car">Reading a car</h3>
+<pre><code class="language-csharp">using SimRacingKit;
+using SimRacingKit.Vehicle;
+using UnityEngine;
+
+public class SpeedLogger : MonoBehaviour
+{
+    void Update()
+    {
+        VehicleController car = SimRacingKit_SceneManager.Instance.ActiveVehicle;
+        if (car == null) return;
+        Debug.Log($&quot;{car.SpeedKmh:0} km/h, gear {car.Gear}&quot;);
+    }
+}</code></pre>
+<div class="tbl"><table><thead><tr><th>Member</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>SpeedKmh</code></td><td>float</td><td>Speed in km/h</td></tr><tr><td><code>Gear</code></td><td>int</td><td>Current gear (TransmissionModule numbering)</td></tr><tr><td><code>Reverse</code></td><td>bool</td><td>Reverse gear engaged</td></tr><tr><td><code>MaxEngineRPM</code></td><td>float</td><td>Rev limit of the engine</td></tr><tr><td><code>HasControl</code></td><td>bool</td><td>Car accepts driver input</td></tr><tr><td><code>Rb</code></td><td>Rigidbody</td><td>The car’s rigidbody</td></tr><tr><td><code>StartEngine()</code> / <code>StopEngine()</code></td><td>method</td><td>Engine on / off</td></tr><tr><td><code>ShiftUp()</code> / <code>ShiftDown()</code></td><td>method</td><td>One gear up / down</td></tr><tr><td><code>EnableControl()</code> / <code>DisableControl()</code></td><td>method</td><td>Hand control to the driver or take it away (e.g. before a race start)</td></tr><tr><td><code>OnReset()</code> / <code>Repair()</code></td><td>method</td><td>Reset the car onto the track / repair damage</td></tr></tbody></table></div>
+<p>For module values (engine temperature, tire data, oil) get the module with <code>GetComponentInChildren&lt;T&gt;()</code>, e.g. <code>WearModule</code>, <code>TransmissionModule</code>, <code>VehicleOdometer</code>.</p>
+<h3 id="switching-and-spawning-cars">Switching and spawning cars</h3>
+<div class="tbl"><table><thead><tr><th>Scene manager member</th><th>Use</th></tr></thead><tbody><tr><td><code>Instance</code></td><td>The scene’s manager</td></tr><tr><td><code>ActiveVehicle</code>, <code>Vehicles</code>, <code>ActiveIndex</code></td><td>Current car and list</td></tr><tr><td><code>SetActiveVehicle(index or car)</code>, <code>NextVehicle()</code>, <code>PreviousVehicle()</code></td><td>Switch cars</td></tr><tr><td><code>SpawnVehicle(prefab, spawnPoint)</code>, <code>DespawnVehicle(car)</code>, <code>RespawnActiveVehicle()</code></td><td>Spawn and remove cars</td></tr><tr><td><code>SetControlScheme(...)</code>, <code>SetPedalDeadzone(...)</code>, <code>SetWheelRotationRange(...)</code></td><td>Change global input settings, e.g. from an options menu</td></tr><tr><td><code>VehicleChanged</code> (event)</td><td>Called with the new car after every switch</td></tr></tbody></table></div>
+<h3 id="driving-a-car-from-code">Driving a car from code</h3>
+<p>Player, AI, network and your own scripts all fill the same <strong>DriverCommand</strong> every physics step. The hub picks the active driver by priority (player 0, AI 10, network 20) and blends pedals and steering when the driver changes. The car never knows who drives it.</p>
+<pre><code class="language-csharp">using SimRacingKit.Vehicle;
+using UnityEngine;
+
+public class CruiseDriver : MonoBehaviour, IVehicleDriver
+{
+    public float targetKmh = 80f;
+    VehicleDriverHub _hub;
+
+    public string DriverName =&gt; &quot;Cruise&quot;;
+    public bool WantsControl =&gt; isActiveAndEnabled;
+
+    void OnEnable()
+    {
+        _hub = GetComponentInParent&lt;VehicleDriverHub&gt;();
+        _hub.Register(this, VehicleDriverHub.PriorityAI);
+    }
+
+    void OnDisable() =&gt; _hub?.Unregister(this);
+
+    public void Drive(in VehicleDriveContext ctx, ref DriverCommand cmd)
+    {
+        float error = targetKmh - ctx.forwardSpeedKmh;
+        cmd.throttle = Mathf.Clamp01(error * 0.1f);
+        cmd.brake = Mathf.Clamp01(-error * 0.1f);
+    }
+
+    public void OnControlChanged(bool active) { }
+}</code></pre>
+<div class="tbl"><table><thead><tr><th>DriverCommand field</th><th>Range</th></tr></thead><tbody><tr><td><code>throttle</code>, <code>brake</code>, <code>handbrake</code>, <code>clutch</code>, <code>nitrous</code></td><td>0 to 1</td></tr><tr><td><code>steer</code></td><td>–1 (left) to 1 (right)</td></tr><tr><td><code>shiftUp</code>, <code>shiftDown</code>, <code>cycleDriveMode</code>, <code>toggleHeadlights</code></td><td>One-shot events for this step</td></tr><tr><td><code>selector</code></td><td>P / R / N / D / M, or null to keep</td></tr><tr><td><code>horn</code></td><td>Held</td></tr></tbody></table></div>
+<p><code>VehicleDriveContext</code> gives the driver a snapshot of the car each step: position, velocity, speed, yaw rate, rpm, gear and steering angle.</p>
+<h2 id="integrations-real-race-track-generator">Integrations: Real Race Track Generator</h2>
+<p>If you own <strong>Real Race Track Generator</strong> (Asset Store, sold separately), SimRacingKit can give its tracks the drying racing line: one menu command installs a wet-line version of the generator’s surface shader.</p>
+<p>The demo track that ships with SimRacingKit is a baked track made with Real Race Track Generator and included with the publisher’s permission. It works without the generator and already has the wet line. You do not need the generator to use the demo.</p>
+<h3 id="install-the-drying-racing-line">Install the drying racing line</h3>
+<ol><li><p>Import Real Race Track Generator into the project and build or bake your track.</p></li><li><p>Run the Track Builder on the track so it has <strong>TrackData</strong>, and add a <strong>TrackWaterMap</strong>.</p></li><li><p>Choose <strong>SimRacingKit › Integrations › Real Race Track › Install drying racing line (wet line shader)</strong>.</p></li><li><p>The add-on copies the generator’s surface shader to <code>Assets/SimRacingKit/Generated/Shaders/RealRaceTrack</code> as <em>SimRacingKit/Real Race Track Surface (Wet Line)</em> and switches all track materials to it. Material values are kept.</p></li></ol>
+<p>The report at the end says how many materials were switched and whether a TrackWaterMap is in the scene. Without TrackWaterMap the whole track gets wet and dries evenly.</p>
+<p>The racing line dries first only after it has rained and cars have driven on it.</p>
+<h3 id="after-a-generator-update">After a generator update</h3>
+<p>Run the install command again: the copy is rebuilt from the new generator shader. If the generator’s shader code has changed too much, the add-on stops with a message and changes nothing; please report the generator version.</p>
+<h3 id="remove">Remove</h3>
+<p><strong>Restore original track shader</strong> switches all materials back. If you remove Real Race Track Generator from the project, also delete the folder <code>Assets/SimRacingKit/Generated/Shaders/RealRaceTrack</code>, otherwise its shader include fails to compile.</p>
+<h3 id="shipping-your-own-game-or-package">Shipping your own game or package</h3>
+<p>The generated shader is a copy of the generator’s code. Do not redistribute the <code>Generated/Shaders/RealRaceTrack</code> folder; each user creates it from their own licence.</p>
+<h2 id="performance-tips">Performance tips</h2>
+<p>The biggest costs in a SimRacingKit scene are extra cameras (mirrors), shadows and dense track vegetation; the physics itself is cheap even at 200 Hz.</p>
+<p>In URP every camera renders its own shadow map and draws the whole scene again. Three mirrors plus a screen rear-view camera can more than double the GPU load.</p>
+<h3 id="recommended-settings-for-8-gb-graphics-cards">Recommended settings for 8 GB graphics cards</h3>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Where</th><th>Value</th></tr></thead><tbody><tr><td>Main light shadow resolution</td><td>URP asset (<code>PC_RPAsset</code>)</td><td>2048</td></tr><tr><td>Additional light shadows</td><td>URP asset</td><td>1024</td></tr><tr><td>Shadow cascades</td><td>URP asset</td><td>2</td></tr><tr><td>Soft shadows quality</td><td>URP asset</td><td>Low</td></tr><tr><td>Light cookie atlas</td><td>URP asset</td><td>1024</td></tr><tr><td>VSync</td><td>Project Settings › Quality</td><td>Every V Blank</td></tr><tr><td>Mirror shadows / post-processing</td><td>VehicleMirrorCamera</td><td>Off (default)</td></tr><tr><td>Mirror texture height</td><td>VehicleMirrorCamera</td><td>256</td></tr><tr><td>Mirror render rate</td><td>VehicleMirrorCamera</td><td>Every 2nd frame</td></tr><tr><td>Real light cull distance</td><td>Vehicle Light Module</td><td>80 m</td></tr></tbody></table></div>
+<h3 id="demo-track">Demo track</h3>
+<p>The demo track draws its trees, grass and grandstands with GPU instancing. Mirror and rear-view cameras (any camera that renders to a texture) skip instances farther than 150 m and draw them without shadows. Keep this in mind if you add your own render-texture cameras.</p>
+<h3 id="physics">Physics</h3>
+<ul><li><p>Keep the fixed timestep at 0.005 s (200 Hz). Lowering it saves little and makes cars unstable.</p></li><li><p>Use simple colliders on cars: a few boxes or one low-poly convex mesh, not the render mesh.</p></li><li><p>Many AI cars: limit real Light components and mirrors to the player car (<em>Only For Viewed Vehicle</em>).</p></li></ul>
+<h3 id="power-and-stability">Power and stability</h3>
+<p>Loading a large scene and the first frames afterwards briefly push the GPU to full load. On PCs with an older or weak power supply this can cause a sudden restart without an error message (Windows logs <em>Kernel-Power 41</em>). VSync and the settings above reduce these peaks.</p>
+<h2 id="troubleshooting-faq">Troubleshooting &amp; FAQ</h2>
+<p>Most problems after import come from project settings that are not part of the package; run <strong>SimRacingKit › Tools › Project Setup</strong> first.</p>
+<h3 id="common-problems">Common problems</h3>
+<div class="tbl"><table><thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Car bounces or shakes at standstill</td><td>Fixed timestep too large</td><td>Set it to 0.005 s (Project Setup)</td></tr><tr><td>Car falls through the road</td><td>Road layer missing from the wheels’ Ground layer</td><td>Project Setup layers, or Tools › Wheel Ground Layers</td></tr><tr><td>Car falls through the pit lane only</td><td>Pit lane uses its own layer</td><td>Add that layer with Wheel Ground Layers</td></tr><tr><td>Pink materials</td><td>Project is not on URP</td><td>Assign a URP asset in Graphics and Quality settings</td></tr><tr><td>Texts missing in HUD and dashboards</td><td>TMP Essentials not imported</td><td>Window › TextMeshPro › Import TMP Essential Resources</td></tr><tr><td>No input / keys do nothing</td><td>Old input handling active</td><td>Project Setup › Input System, then restart Unity</td></tr><tr><td>No rain drops on the camera</td><td>URP Opaque Texture off</td><td>Turn it on in the URP asset</td></tr><tr><td>Whole track wet, no dry line</td><td>No TrackWaterMap or no TrackData</td><td>Run the Track Builder, add TrackWaterMap</td></tr><tr><td>Car Builder: front and rear swapped</td><td>Wrong model orientation</td><td>Change orientation in step 1, press Wheels re-detect</td></tr><tr><td>Brake discs not found</td><td>Unusual object names</td><td>Assign them by hand in the Brake parts card</td></tr><tr><td>Wiper sweeps over the bonnet</td><td>Arm turns the wrong way</td><td>Tick Arm Invert on that wiper</td></tr><tr><td>Both side mirrors show the same picture</td><td>One glass mesh for both</td><td>Split glass into left / right slot</td></tr><tr><td>Mirror stays black</td><td>No mirror camera or glass without UVs</td><td>Find all mirrors &amp; create; generate UVs when the Inspector asks</td></tr><tr><td>Shader include errors after removing Real Race Track Generator</td><td>Generated wet-line shader left behind</td><td>Delete <code>Assets/SimRacingKit/Generated/Shaders/RealRaceTrack</code></td></tr><tr><td>Low frame rate with mirrors</td><td>Mirrors render shadows or at full rate</td><td>See Performance tips</td></tr><tr><td>PC restarts when a big scene loads</td><td>Power supply cannot handle the load peak</td><td>VSync on, lower shadows; check the power supply</td></tr><tr><td>Editor closes with “Failed to present D3D11 swapchain” on first open</td><td>Shaders compile while the GPU renders uncapped; Windows resets the driver after 2 s</td><td>Run Project Setup (VSync, shadows). Open the scene and wait for shader compilation before pressing Play. On dev PCs raise the Windows TdrDelay to 10 s</td></tr><tr><td>Need more info messages in the Console</td><td>Info messages are off by default</td><td>SimRacingKit › Tools › Verbose Logging</td></tr><tr><td>Rain on the windscreen looks blocky or milky</td><td>URP Opaque Downsampling is 2x or 4x (URP default)</td><td>Project Setup, or set Opaque Downsampling to None in the URP asset</td></tr></tbody></table></div>
+<h3 id="faq">FAQ</h3>
+<p><strong>Can one car prefab be both player and AI?</strong><br>Yes. The Driver Hub decides at runtime who drives; the same prefab works for player, AI and replay.</p>
+<p><strong>Does the racing system work with other vehicle physics?</strong><br>The racing system is built for SimRacingKit cars. Features such as tire wear or pit stops need SimRacingKit’s vehicle modules.</p>
+<p><strong>Where is the mileage stored?</strong><br>In <code>Application.persistentDataPath/SimRacingKit/Mileage</code>, one JSON file per car. Use <em>Open save folder</em> in the odometer Inspector.</p>
+<p><strong>Can I use the demo track in my own game?</strong><br>Only inside projects that use SimRacingKit, as part of a built game. Redistributing the track assets on their own is not allowed (see Credits).</p>
+<p><strong>Which Unity version?</strong><br>Unity 6000.5 or newer with URP.</p>
+<h2 id="credits-ai-disclosure-support">Credits, AI disclosure &amp; support</h2>
+<p>SimRacingKit is developed DRDreamStudio Copyright 2026 DRDreamStudio, all rights reserved; use is governed by the Unity Asset Store EULA.</p>
+<h3 id="third-party-content">Third-party content</h3>
+<div class="tbl"><table><thead><tr><th>Content</th><th>Source</th><th>Terms</th></tr></thead><tbody><tr><td>Demo track (baked)</td><td>Made with <em>Real Race Track Generator – Procedural Race Circuits, Pits &amp; Grandstands</em> (Unity Asset Store), included with written permission of its publisher</td><td>Only inside SimRacingKit projects and built games; no standalone redistribution of the track assets</td></tr><tr><td>Demo track shaders</td><td>Derived from Real Race Track Generator, renamed under <code>Hidden/SimRacingKit/DemoTrack</code></td><td>Same as above</td></tr><tr><td>Demo car</td><td>Own model by DRDreamStudio</td><td>Asset Store EULA</td></tr></tbody></table></div>
+<p>The demo track’s files list their origin in <code>DemoTrack_Credits.txt</code> inside the DemoTrack folder.</p>
+<h3 id="ai-generated-content">AI-generated content</h3>
+<p>Some textures in this package were created with the help of AI tools:</p>
+<ul><li><p><strong>Demo track:</strong> the forest floor texture (<code>ForestFloor_D</code>) and the bark, spray and card textures of the tree and plant species used on the demo track (beech, spruce, shrub, undergrowth), made by the track generator’s publisher. The moss textures (<code>RRT_MossBase_*</code>) are not AI-generated.</p></li><li><p><strong>Tires:</strong> the sidewall textures in <code>Textures/Tire/Side</code> (<code>side_wall_*</code>: street, race slick soft to hard, intermediate and wet, with their normal and specular maps) were created with ChatGPT and finished in GIMP.</p></li><li><p><strong>Tread:</strong> the Sport and Semi-Slick tread textures in <code>Textures/Tire/tread</code> (<code>tread_Sport*</code>, <code>tread_Semi_Slick*</code>) were generated procedurally by a script written with an AI assistant.</p></li></ul>
+<h3 id="support-and-community">Support and community</h3>
+<div class="tbl"><table><thead><tr><th>Channel</th><th>Link</th></tr></thead><tbody><tr><td>Website</td><td><a href="https://dennis19802.github.io/simracingkit/">dennis19802.github.io/simracingkit</a></td></tr><tr><td>Discord (support, English)</td><td><a href="https://discord.gg/hZpCrPHmDp">discord.gg/hZpCrPHmDp</a></td></tr><tr><td>Roadmap</td><td><a href="https://trello.com/b/XNqcwENH/simracingkit-roadmap">Trello: SimRacingKit Roadmap</a></td></tr><tr><td>Videos</td><td><a href="https://www.youtube.com/@DennisSchilling1980">YouTube</a></td></tr></tbody></table></div>
+<p>When you report a bug, please include your Unity version, the steps to reproduce it and the Console log.</p>
+
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DRDreamStudio · Dennis Schilling</span>
+    <span class="links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    <span>Unity is a trademark of Unity Technologies. This site is not affiliated with Unity Technologies.</span>
+  </div>
+</footer>
+
+</body>
+</html>
